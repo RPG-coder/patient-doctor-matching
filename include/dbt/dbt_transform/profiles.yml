@@ -1,0 +1,6 @@
+dbt_transform:
+  outputs:
+    dev:
+      type: duckdb
+      path: ../prod_warehouse.duckdb
+  target: dev

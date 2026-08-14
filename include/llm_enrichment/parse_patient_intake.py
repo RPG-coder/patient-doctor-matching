@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from typing import Literal
 
@@ -5,7 +6,8 @@ import duckdb
 from langchain_ollama import ChatOllama
 from pydantic import BaseModel, Field
 
-WAREHOUSE_PATH = Path(__file__).resolve().parent.parent / "include" / "dbt" / "prod_warehouse.duckdb"
+WAREHOUSE_PATH = Path(__file__).resolve().parent.parent / "dbt" / "prod_warehouse.duckdb"
+OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
 
 
 class ClinicalIntent(BaseModel):
@@ -28,7 +30,7 @@ def get_unparsed_intakes(con: duckdb.DuckDBPyConnection) -> list[tuple]:
 
 
 def build_llm() -> ChatOllama:
-    llm = ChatOllama(model="llama3.1:8b", temperature=0)
+    llm = ChatOllama(model="llama3.1:8b", temperature=0, base_url=OLLAMA_BASE_URL)
     return llm.with_structured_output(ClinicalIntent)
 
 
