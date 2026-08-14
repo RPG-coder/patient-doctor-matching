@@ -1,0 +1,1 @@
+SELECT speciality_id, speciality FROM {{ source('doctor_directory', 'specialities') }}

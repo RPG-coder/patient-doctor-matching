@@ -1,0 +1,14 @@
+sources:
+  - name: doctor_directory
+    database: prod_warehouse
+    schema: doctor_directory
+    tables:
+      - name: doctors
+      - name: specialities
+      - name: locations
+  - name: patient_intake
+    database: prod_warehouse
+    schema: patient_intake
+    tables:
+      - name: get_patient_intake
+      - name: patient_intake_parsed

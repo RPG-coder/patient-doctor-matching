@@ -1,0 +1,1 @@
+SELECT doctor_id, name, speciality_id, location_id, total_patient_capacity, current_patient_capacity, next_availability from {{ source('doctor_directory', 'doctors') }}

@@ -1,0 +1,1 @@
+SELECT location_id, location FROM {{ source('doctor_directory', 'locations') }}
